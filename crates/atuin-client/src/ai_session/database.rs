@@ -3677,12 +3677,12 @@ mod tests {
         "the [builder] failed"
     )]
     #[case::nul_separates_typed_words(
-        SearchTerms::Typed("failed\0bui".into()),
-        "build it, then it failed",
-        "[build] it, then it [failed]"
+        SearchTerms::Typed("failed\0builde".into()),
+        "the builder failed",
+        "the [builder] [failed]"
     )]
     #[case::trailing_nul_keeps_the_typed_prefix(
-        SearchTerms::Typed("bui\0".into()),
+        SearchTerms::Typed("builde\0".into()),
         "the builder failed",
         "the [builder] failed"
     )]
